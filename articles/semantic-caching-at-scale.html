@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Semantic Caching at Scale: Vector Embeddings for 5x Latency Reduction - Justyn Green</title>
     <meta name="description" content="Moving beyond exact-match caching for repetitive zero-shot inference workloads. Learn how to architect semantic caching to slash latency and compute costs.">
+    <link rel="canonical" href="https://justyn.space/articles/semantic-caching-at-scale.html">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Semantic Caching at Scale: Vector Embeddings for 5x Latency Reduction">
+    <meta property="og:description" content="Moving beyond exact-match caching for repetitive zero-shot inference workloads. Learn how to architect semantic caching to slash latency and compute costs.">
+    <meta property="og:url" content="https://justyn.space/articles/semantic-caching-at-scale.html">
+    <meta property="og:image" content="https://justyn.space/assets/images/semantic-caching-at-scale-hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Semantic Caching at Scale: Vector Embeddings for 5x Latency Reduction">
+    <meta name="twitter:description" content="Moving beyond exact-match caching for repetitive zero-shot inference workloads. Learn how to architect semantic caching to slash latency and compute costs.">
+    <meta name="twitter:image" content="https://justyn.space/assets/images/semantic-caching-at-scale-hero.webp">
 
     <!-- Core Styling -->
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -15,179 +26,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
 
-    <style>
-        .article-body {
-            max-width: 800px;
-            margin: 60px auto;
-            padding: 0 24px;
-        }
-
-        .article-body h2 {
-            font-family: var(--font-display);
-            font-size: 1.8rem;
-            margin: 40px 0 16px;
-            color: var(--neon-cyan);
-        }
-
-        .article-body h3 {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            margin: 24px 0 12px;
-            color: var(--text-main);
-        }
-
-        .article-body p {
-            margin-bottom: 24px;
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            line-height: 1.8;
-        }
-
-        .article-body ul, .article-body ol {
-            margin-bottom: 32px;
-            padding-left: 24px;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            line-height: 1.8;
-        }
-
-        .article-body li {
-            margin-bottom: 8px;
-        }
-
-        .figure-block {
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.02);
-            text-align: center;
-        }
-
-        .figure-block img {
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        .figure-block caption {
-            display: block;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: var(--neon-purple);
-        }
-
-        .cta-box {
-            margin: 60px 0;
-            padding: 32px;
-            border-left: 4px solid var(--neon-purple);
-            background: rgba(168, 85, 247, 0.05);
-            border-radius: 0 16px 16px 0;
-        }
-
-        .cta-box h4 {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            color: var(--neon-purple);
-            margin-bottom: 12px;
-        }
-
-        /* Code block custom container styling */
-        pre {
-            margin: 32px 0;
-            padding: 20px;
-            border-radius: 12px;
-            overflow-x: auto;
-            background: #0d0c15 !important;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        code {
-            font-family: 'Fira Code', 'Courier New', Courier, monospace;
-            font-size: 0.95rem;
-        }
-
-        .article-body > p > code, .article-body li > code {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            color: var(--neon-cyan);
-        }
-
-        /* Takeaway card layout */
-        .takeaway-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-left: 4px solid var(--neon-cyan);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-        }
-
-        .premium-badge {
-            display: inline-block;
-            background: rgba(34, 211, 238, 0.15);
-            color: var(--neon-cyan);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            font-family: var(--font-display);
-            text-transform: uppercase;
-            margin-bottom: 16px;
-        }
-
-        .takeaway-card ul {
-            margin-bottom: 0;
-            padding-left: 20px;
-        }
-
-        .takeaway-card li {
-            color: var(--text-main);
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .takeaway-card li strong {
-            color: var(--neon-cyan);
-        }
-
-        /* Blockquote Styling */
-        blockquote {
-            border-left: 4px solid var(--neon-purple);
-            padding-left: 20px;
-            margin: 32px 0;
-            font-style: italic;
-            color: var(--text-main);
-            font-size: 1.1rem;
-        }
-
-        /* Mermaid diagram wrapper */
-        .mermaid {
-            background: rgba(255, 255, 255, 0.01);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-            text-align: center;
-        }
-
-        /* Math formula formatting */
-        .math-block {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            padding: 16px;
-            margin: 32px 0;
-            text-align: center;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.1rem;
-            color: var(--neon-cyan);
-            overflow-x: auto;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/article.css">
     
 </head>
 
@@ -234,7 +73,7 @@
 <p>If you are running a production inference endpoint, your biggest enemy is repetitive compute. You are likely burning thousands of dollars a week on GPUs answering variations of the exact same question. User A asks, "How do I reset my password?" User B asks, "What is the process for changing my login credential?" User C types, "forgot password help."</p>
 <p>To a traditional caching layer like Memcached or Redis, these are three completely different strings. A standard exact-match cache will register a cache miss for every single one. That means your request goes all the way back to your heavy, expensive foundation model. Your GPU has to load the weights, process the prefill, and autoregressively decode the response token by token. You are paying the full computational tax three times for the same logical answer. This is an operational failure.</p>
 <p>We need to stop thinking about strings and start thinking about intent. This is where semantic caching changes the architecture of inference. By converting incoming queries into vector embeddings and measuring their proximity, we can intercept queries before they ever hit the expensive generative model.</p>
-<p>In this walkthrough, we are going to look at the mechanics of semantic caching. We will look at why exact-match fails, how to architect a vector-based interception layer on Google Kubernetes Engine (GKE), and how to tune the system so you do not accidentally serve the wrong answer to the right question. If you are struggling with the broader costs of inference, you might want to review my thoughts on <a href="the-reliability-tax-why-cheap-gpus-cost-more">The Reliability Tax and Why Cheap GPUs Cost More</a>.</p>
+<p>In this walkthrough, we are going to look at the mechanics of semantic caching. We will look at why exact-match fails, how to architect a vector-based interception layer on Google Kubernetes Engine (GKE), and how to tune the system so you do not accidentally serve the wrong answer to the right question. If you are struggling with the broader costs of inference, you might want to review my thoughts on <a href="the-reliability-tax-why-cheap-gpus-cost-more.html">The Reliability Tax and Why Cheap GPUs Cost More</a>.</p>
 <h3>The Failure of Exact-Match in Generative AI</h3>
 <p>Let us look at a standard web architecture. You have a frontend, an API gateway, a caching layer, and a database. When a user requests a static asset or a specific database record, the cache key is deterministic. A URL is a URL. An ID is an ID. The cache works perfectly because the input is rigid.</p>
 <p>Generative AI inputs are fluid. The entropy of natural language means that the permutations of a simple question are practically infinite. If you try to use a standard Redis implementation to cache LLM responses based on the raw text of the prompt, your cache hit rate will be abysmal. You might see a one or two percent hit rate, which does not justify the infrastructure overhead of maintaining the cache.</p>
@@ -299,7 +138,7 @@ func HandleInferenceRequest(ctx context.Context, userPrompt string) (string, err
     return llmResponse, nil
 }</code></pre>
 <p>Notice the architecture. The orchestrator is doing the heavy lifting of routing. We fail open on cache errors, meaning if the vector database goes down, we just route everything to the LLM. It will be expensive, but the service stays up.</p>
-<p>For a deeper look at managing stateful workloads like this on Kubernetes, you should review the challenges outlined in <a href="stateful-agents-on-k8s">Stateful Agents on K8s</a>.</p>
+<p>For a deeper look at managing stateful workloads like this on Kubernetes, you should review the challenges outlined in <a href="stateful-agents-on-k8s.html">Stateful Agents on K8s</a>.</p>
 <h3>Tuning the Distance Threshold</h3>
 <p>The most critical engineering decision you will make in this entire system is setting the similarity threshold. This is the dial that controls the aggressiveness of your cache.</p>
 <p>If you set the threshold too high (requiring near-perfect similarity), your cache will behave exactly like an exact-match cache. You will get very few hits, and you will have wasted engineering effort building a vector system.</p>
@@ -311,10 +150,10 @@ func HandleInferenceRequest(ctx context.Context, userPrompt string) (string, err
 <p>The financial impact of a well-tuned semantic cache is profound. Let us assume your generative LLM costs you USD 0.01 per inference due to the sheer size of the model and the length of the typical response. Let us assume your embedding model costs USD 0.0001 per request.</p>
 <p>If you achieve a 40% hit rate with your semantic cache, you have effectively slashed your compute costs for those requests by 99%. Even factoring in the overhead of the vector database and the embedding service, the return on investment is massive. You are suddenly able to serve 5x the traffic on the exact same GPU allocation.</p>
 <p>More importantly, you have fundamentally altered the user experience. A cache hit returns in 50 milliseconds. A cache miss returns in 2 seconds. When 40% of your users suddenly experience near-instantaneous responses, the perceived performance of your application skyrockets.</p>
-<p>If you are serious about optimizing your inference infrastructure, you have to look beyond just the hardware. You have to look at the traffic. You must stop calculating the same answers over and over again. Semantic caching is the mechanism that allows you to break that cycle, abstracting the intent from the syntax and protecting your GPUs from redundant labor. It is a mandatory architectural pattern for any serious generative AI deployment in 2026. For more on the broader inference optimization landscape, take a look at <a href="optmisation-switches-2025">The Efficiency Moat</a>.</p>
+<p>If you are serious about optimizing your inference infrastructure, you have to look beyond just the hardware. You have to look at the traffic. You must stop calculating the same answers over and over again. Semantic caching is the mechanism that allows you to break that cycle, abstracting the intent from the syntax and protecting your GPUs from redundant labor. It is a mandatory architectural pattern for any serious generative AI deployment in 2026. For more on the broader inference optimization landscape, take a look at <em>The Efficiency Moat</em>.</p>
 
         <div style="margin-top: 60px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-            <a href="../index.html"><button class="btn-glow">Back to Library</button></a>
+            <a href="../index.html" class="btn-glow">Back to Library</a>
         </div>
     </main>
 
@@ -323,7 +162,6 @@ func HandleInferenceRequest(ctx context.Context, userPrompt string) (string, err
     </footer>
 
     <!-- Navigation Script -->
-    <script src="../assets/js/main.js"></script>
     
 </body>
 

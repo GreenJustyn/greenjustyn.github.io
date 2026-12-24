@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The theory behind Technical Debt - Justyn Green</title>
     <meta name="description" content="Technical debt is not new, This weekend I went down the trail to read-up on its impact due to the increased throughput of code generation thanks to AI. Turns out AI code generation is a double-edged sword. Lightning-fast code creation can mask underlying architectural flaws, poor naming, and inadequate testing. Often creating more of the uncoordinated code.The right approach? Thoughtful AI integration that learns from existing code-bases, not blindly generating new code.">
+    <link rel="canonical" href="https://justyn.space/articles/theory-behind-technical-debt.html">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The theory behind Technical Debt">
+    <meta property="og:description" content="Technical debt is not new, but AI-accelerated code generation is a double-edged sword. Lightning-fast output can mask architectural flaws, poor naming, and inadequate testing unless AI is integrated thoughtfully with existing codebases.">
+    <meta property="og:url" content="https://justyn.space/articles/theory-behind-technical-debt.html">
+    <meta property="og:image" content="https://justyn.space/assets/images/technical-debt-sandcastle.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The theory behind Technical Debt">
+    <meta name="twitter:description" content="Technical debt is not new, but AI-accelerated code generation is a double-edged sword. Lightning-fast output can mask architectural flaws, poor naming, and inadequate testing unless AI is integrated thoughtfully with existing codebases.">
+    <meta name="twitter:image" content="https://justyn.space/assets/images/technical-debt-sandcastle.webp">
 
     <!-- Core Styling -->
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -15,179 +26,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
 
-    <style>
-        .article-body {
-            max-width: 800px;
-            margin: 60px auto;
-            padding: 0 24px;
-        }
-
-        .article-body h2 {
-            font-family: var(--font-display);
-            font-size: 1.8rem;
-            margin: 40px 0 16px;
-            color: var(--neon-cyan);
-        }
-
-        .article-body h3 {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            margin: 24px 0 12px;
-            color: var(--text-main);
-        }
-
-        .article-body p {
-            margin-bottom: 24px;
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            line-height: 1.8;
-        }
-
-        .article-body ul, .article-body ol {
-            margin-bottom: 32px;
-            padding-left: 24px;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            line-height: 1.8;
-        }
-
-        .article-body li {
-            margin-bottom: 8px;
-        }
-
-        .figure-block {
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.02);
-            text-align: center;
-        }
-
-        .figure-block img {
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        .figure-block caption {
-            display: block;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: var(--neon-purple);
-        }
-
-        .cta-box {
-            margin: 60px 0;
-            padding: 32px;
-            border-left: 4px solid var(--neon-purple);
-            background: rgba(168, 85, 247, 0.05);
-            border-radius: 0 16px 16px 0;
-        }
-
-        .cta-box h4 {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            color: var(--neon-purple);
-            margin-bottom: 12px;
-        }
-
-        /* Code block custom container styling */
-        pre {
-            margin: 32px 0;
-            padding: 20px;
-            border-radius: 12px;
-            overflow-x: auto;
-            background: #0d0c15 !important;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        code {
-            font-family: 'Fira Code', 'Courier New', Courier, monospace;
-            font-size: 0.95rem;
-        }
-
-        .article-body > p > code, .article-body li > code {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            color: var(--neon-cyan);
-        }
-
-        /* Takeaway card layout */
-        .takeaway-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-left: 4px solid var(--neon-cyan);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-        }
-
-        .premium-badge {
-            display: inline-block;
-            background: rgba(34, 211, 238, 0.15);
-            color: var(--neon-cyan);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            font-family: var(--font-display);
-            text-transform: uppercase;
-            margin-bottom: 16px;
-        }
-
-        .takeaway-card ul {
-            margin-bottom: 0;
-            padding-left: 20px;
-        }
-
-        .takeaway-card li {
-            color: var(--text-main);
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .takeaway-card li strong {
-            color: var(--neon-cyan);
-        }
-
-        /* Blockquote Styling */
-        blockquote {
-            border-left: 4px solid var(--neon-purple);
-            padding-left: 20px;
-            margin: 32px 0;
-            font-style: italic;
-            color: var(--text-main);
-            font-size: 1.1rem;
-        }
-
-        /* Mermaid diagram wrapper */
-        .mermaid {
-            background: rgba(255, 255, 255, 0.01);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-            text-align: center;
-        }
-
-        /* Math formula formatting */
-        .math-block {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            padding: 16px;
-            margin: 32px 0;
-            text-align: center;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.1rem;
-            color: var(--neon-cyan);
-            overflow-x: auto;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/article.css">
     
 </head>
 
@@ -230,13 +69,13 @@
     <li><strong>Human-in-the-Loop is Non-Negotiable:</strong> AI tools must augment, not replace, human expertise to ensure generated code is robust, maintainable, and aligned with system design.</li>
   </ul>
 </div>
-<p>Imagine building a magnificent sandcastle. The tide is coming in, and you need it done now. So, you slap on walls, hastily connect towers with flimsy bridges, and ignore that slightly unstable foundation. It looks impressive, for now. This, my friends, is akin to incurring <a href="https://en.wikipedia.org/wiki/Technical_debt" target="_blank">technical debt</a> in software development.</p>
-<p><a href="https://en.wikipedia.org/wiki/Ward_Cunningham" target="_blank">Ward Cunningham</a>, back in 1992, first painted this vivid picture. He likened shipping rushed, less-than-ideal code to taking on a financial loan. A small, deliberate loan, paid back swiftly with a clean rewrite, can accelerate initial progress. But ignore it, and the accumulating "interest" – the extra time and effort spent wrestling with that shaky code – can eventually bring your entire engineering organization to a grinding halt.</p>
+<p>Imagine building a magnificent sandcastle. The tide is coming in, and you need it done now. So, you slap on walls, hastily connect towers with flimsy bridges, and ignore that slightly unstable foundation. It looks impressive, for now. This, my friends, is akin to incurring <a href="https://en.wikipedia.org/wiki/Technical_debt" target="_blank" rel="noopener noreferrer">technical debt</a> in software development.</p>
+<p><a href="https://en.wikipedia.org/wiki/Ward_Cunningham" target="_blank" rel="noopener noreferrer">Ward Cunningham</a>, back in 1992, first painted this vivid picture. He likened shipping rushed, less-than-ideal code to taking on a financial loan. A small, deliberate loan, paid back swiftly with a clean rewrite, can accelerate initial progress. But ignore it, and the accumulating "interest" – the extra time and effort spent wrestling with that shaky code – can eventually bring your entire engineering organization to a grinding halt.</p>
 <p>Cunningham keenly observed that constantly refining and rewriting mature parts of a program led to crucial consolidation, fostering understanding and enabling further seamless development. Shipping that first version, while necessary, inevitably introduces imperfections – the initial debt. The danger lies in letting that debt fester, making every subsequent feature implementation and bug fix a slow, agonizing crawl through a tangled mess.</p>
 <h2>The Human Cost of Technical Debt</h2>
 <p>The impact of this debt isn't just about messy code; it directly impacts the humans involved. Comprehension suffers, developer productivity plummets, and frustration mounts. Often, this debt stems not from technical incompetence, but from non-technical pressures – tight deadlines, shifting business priorities, and organizational decisions that prioritize speed over long-term maintainability.</p>
 <h2>Ten Faces of Technical Debt: A Google Perspective</h2>
-<p>Over time, the term <a href="https://en.wikipedia.org/wiki/Technical_debt" target="_blank">"technical debt"</a> has become a broad umbrella, sometimes losing its original precision. To understand its true impact, (engineers at Google)[https://ieeexplore.ieee.org/document/10109339] embarked on a quest to define it from the ground up. Through interviews and surveys, they identified ten key categories of technical debt that routinely hinder developer productivity:</p>
+<p>Over time, the term <a href="https://en.wikipedia.org/wiki/Technical_debt" target="_blank" rel="noopener noreferrer">"technical debt"</a> has become a broad umbrella, sometimes losing its original precision. To understand its true impact, (engineers at Google)[https://ieeexplore.ieee.org/document/10109339] embarked on a quest to define it from the ground up. Through interviews and surveys, they identified ten key categories of technical debt that routinely hinder developer productivity:</p>
 <ol>
 <li><strong>Migration is needed or in progress</strong>: Ongoing or necessary platform or technology shifts can create instability and require significant effort.</li>
 <li><strong>Documentation on project and APIs is poor or missing</strong>: Lack of clarity makes understanding and extending the codebase incredibly difficult.</li>
@@ -267,7 +106,7 @@
 <p>Ultimately, technical debt is a complex socio-technical issue. While AI offers exciting possibilities for automating some aspects of its identification and remediation, it’s not a silver bullet. Just like a responsible borrower, we must be prudent in how we leverage AI, ensuring it serves as a valuable assistant in building robust and maintainable software, rather than a source of even greater future burdens. The key lies in a balanced approach, where human wisdom guides the intelligent capabilities of AI.</p>
 
         <div style="margin-top: 60px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-            <a href="../index.html"><button class="btn-glow">Back to Library</button></a>
+            <a href="../index.html" class="btn-glow">Back to Library</a>
         </div>
     </main>
 
@@ -276,7 +115,6 @@
     </footer>
 
     <!-- Navigation Script -->
-    <script src="../assets/js/main.js"></script>
     
 </body>
 

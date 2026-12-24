@@ -7,83 +7,21 @@
     <title>Automating Enterprise IAM Structures in 2026 - Justyn Green</title>
     <meta name="description"
         content="A thorough guide mapping out modern IAM structures, battling configuration drift, and dealing with rapid AI-driven system updates in 2026.">
+    <link rel="canonical" href="https://justyn.space/articles/automating-enterprise-iam.html">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Automating Enterprise IAM Structures: Surviving the 2026 Complexity Squeeze">
+    <meta property="og:description" content="A thorough guide mapping out modern IAM structures, battling configuration drift, and managing rapid AI-driven system updates with Policy as Code.">
+    <meta property="og:url" content="https://justyn.space/articles/automating-enterprise-iam.html">
+    <meta property="og:image" content="https://justyn.space/assets/images/nano-banana.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Automating Enterprise IAM Structures: Surviving the 2026 Complexity Squeeze">
+    <meta name="twitter:description" content="A thorough guide mapping out modern IAM structures, battling configuration drift, and managing rapid AI-driven system updates with Policy as Code.">
+    <meta name="twitter:image" content="https://justyn.space/assets/images/nano-banana.webp">
 
     <!-- Core Styling -->
     <link rel="stylesheet" href="../assets/css/style.css">
-    <style>
-        .article-body {
-            max-width: 800px;
-            margin: 60px auto;
-            padding: 0 24px;
-        }
-
-        .article-body h2 {
-            font-family: var(--font-display);
-            font-size: 1.8rem;
-            margin: 40px 0 16px;
-            color: var(--neon-cyan);
-        }
-
-        .article-body h3 {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            margin: 24px 0 12px;
-            color: var(--text-main);
-        }
-
-        .article-body p {
-            margin-bottom: 24px;
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            line-height: 1.8;
-        }
-
-        .article-body ul {
-            margin-bottom: 32px;
-            padding-left: 20px;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            line-height: 1.8;
-        }
-
-        .figure-block {
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.02);
-            text-align: center;
-        }
-
-        .figure-block img {
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        .figure-block caption {
-            display: block;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: var(--neon-purple);
-        }
-
-        .cta-box {
-            margin: 60px 0;
-            padding: 32px;
-            border-left: 4px solid var(--neon-purple);
-            background: rgba(168, 85, 247, 0.05);
-            border-radius: 0 16px 16px 0;
-        }
-
-        .cta-box h4 {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            color: var(--neon-purple);
-            margin-bottom: 12px;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/article.css">
 </head>
 
 <body>
@@ -107,10 +45,10 @@
             Managing multiple cloud accounts was difficult five years ago. Now, with automated agents interacting directly with infrastructure layers, clicking around an IAM console is effectively asking for an outage.
         </p>
 
-        <div class="figure-block">
-            <img src="../assets/images/nano-banana.png" alt="Abstract Core Encapsulation Matrix">
-            <caption>Fig 1: Visual concept of tight security boundaries ("The Nano Banana Strategy")—encapsulated, hard to crack, surprisingly effective.</caption>
-        </div>
+        <figure class="figure-block">
+            <img src="../assets/images/nano-banana.webp" alt="Abstract Core Encapsulation Matrix">
+            <figcaption>Fig 1: Visual concept of tight security boundaries ("The Nano Banana Strategy")—encapsulated, hard to crack, surprisingly effective.</figcaption>
+        </figure>
 
         <h2>1. The AI Acceleration: More Users, Fewer Humans</h2>
         <p>
@@ -125,7 +63,7 @@
             Most enterprise organizations suffer from what we call "IAM Drift." A developer patches a missing read permission directly in the console at 2 AM, forgets to commit the policy, and six months later, an entire data lake depends on an un-audited exception rule. 
         </p>
         <p>
-            To handle this, automated architecture demands **Policy as Code (PaC)**. 
+            To handle this, automated architecture demands <strong>Policy as Code (PaC)</strong>. 
         </p>
         <ul>
             <li><strong>Strict Immutable Declarations:</strong> Define authorization matrices in modular files, mapped explicitly to repository tags.</li>
@@ -145,7 +83,7 @@
             </p>
         </div>
 
-        <a href="../index.html"><button class="btn-glow" style="margin-top: 20px;">Back to Library</button></a>
+        <a href="../index.html" class="btn-glow" style="margin-top: 20px;">Back to Library</a>
     </main>
 
     <footer

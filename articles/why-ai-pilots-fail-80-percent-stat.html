@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Why AI Pilots Fail: The 80% Stat - Justyn Green</title>
     <meta name="description" content="Most enterprise AI fails not because of the model, but because of the 'Last Mile' integration costs. We breakdown the hidden latency budget of RAG.">
+    <link rel="canonical" href="https://justyn.space/articles/why-ai-pilots-fail-80-percent-stat.html">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Why AI Pilots Fail: The 80% Stat">
+    <meta property="og:description" content="Most enterprise AI fails not because of the model, but because of the &#x27;Last Mile&#x27; integration costs. We breakdown the hidden latency budget of RAG.">
+    <meta property="og:url" content="https://justyn.space/articles/why-ai-pilots-fail-80-percent-stat.html">
+    <meta property="og:image" content="https://justyn.space/assets/images/ai_pilot_failure_valley_1769265101000.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why AI Pilots Fail: The 80% Stat">
+    <meta name="twitter:description" content="Most enterprise AI fails not because of the model, but because of the &#x27;Last Mile&#x27; integration costs. We breakdown the hidden latency budget of RAG.">
+    <meta name="twitter:image" content="https://justyn.space/assets/images/ai_pilot_failure_valley_1769265101000.webp">
 
     <!-- Core Styling -->
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -15,179 +26,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
 
-    <style>
-        .article-body {
-            max-width: 800px;
-            margin: 60px auto;
-            padding: 0 24px;
-        }
-
-        .article-body h2 {
-            font-family: var(--font-display);
-            font-size: 1.8rem;
-            margin: 40px 0 16px;
-            color: var(--neon-cyan);
-        }
-
-        .article-body h3 {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            margin: 24px 0 12px;
-            color: var(--text-main);
-        }
-
-        .article-body p {
-            margin-bottom: 24px;
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            line-height: 1.8;
-        }
-
-        .article-body ul, .article-body ol {
-            margin-bottom: 32px;
-            padding-left: 24px;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            line-height: 1.8;
-        }
-
-        .article-body li {
-            margin-bottom: 8px;
-        }
-
-        .figure-block {
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.02);
-            text-align: center;
-        }
-
-        .figure-block img {
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        .figure-block caption {
-            display: block;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: var(--neon-purple);
-        }
-
-        .cta-box {
-            margin: 60px 0;
-            padding: 32px;
-            border-left: 4px solid var(--neon-purple);
-            background: rgba(168, 85, 247, 0.05);
-            border-radius: 0 16px 16px 0;
-        }
-
-        .cta-box h4 {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            color: var(--neon-purple);
-            margin-bottom: 12px;
-        }
-
-        /* Code block custom container styling */
-        pre {
-            margin: 32px 0;
-            padding: 20px;
-            border-radius: 12px;
-            overflow-x: auto;
-            background: #0d0c15 !important;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        code {
-            font-family: 'Fira Code', 'Courier New', Courier, monospace;
-            font-size: 0.95rem;
-        }
-
-        .article-body > p > code, .article-body li > code {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            color: var(--neon-cyan);
-        }
-
-        /* Takeaway card layout */
-        .takeaway-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-left: 4px solid var(--neon-cyan);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-        }
-
-        .premium-badge {
-            display: inline-block;
-            background: rgba(34, 211, 238, 0.15);
-            color: var(--neon-cyan);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            font-family: var(--font-display);
-            text-transform: uppercase;
-            margin-bottom: 16px;
-        }
-
-        .takeaway-card ul {
-            margin-bottom: 0;
-            padding-left: 20px;
-        }
-
-        .takeaway-card li {
-            color: var(--text-main);
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .takeaway-card li strong {
-            color: var(--neon-cyan);
-        }
-
-        /* Blockquote Styling */
-        blockquote {
-            border-left: 4px solid var(--neon-purple);
-            padding-left: 20px;
-            margin: 32px 0;
-            font-style: italic;
-            color: var(--text-main);
-            font-size: 1.1rem;
-        }
-
-        /* Mermaid diagram wrapper */
-        .mermaid {
-            background: rgba(255, 255, 255, 0.01);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-            text-align: center;
-        }
-
-        /* Math formula formatting */
-        .math-block {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            padding: 16px;
-            margin: 32px 0;
-            text-align: center;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.1rem;
-            color: var(--neon-cyan);
-            overflow-x: auto;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/article.css">
     
 </head>
 
@@ -271,7 +110,7 @@
 <p>Narrow the scope. Pre-compute the context. Survive the valley.</p>
 
         <div style="margin-top: 60px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-            <a href="../index.html"><button class="btn-glow">Back to Library</button></a>
+            <a href="../index.html" class="btn-glow">Back to Library</a>
         </div>
     </main>
 
@@ -280,7 +119,6 @@
     </footer>
 
     <!-- Navigation Script -->
-    <script src="../assets/js/main.js"></script>
     
 </body>
 

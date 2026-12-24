@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Governance-as-Code: Building the Agentic Command Center - Justyn Green</title>
     <meta name="description" content="Tracking agent drift, security, and access control in real-time programmatic monitoring.">
+    <link rel="canonical" href="https://justyn.space/articles/governance-as-code.html">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Governance-as-Code: Building the Agentic Command Center">
+    <meta property="og:description" content="Tracking agent drift, security, and access control in real-time programmatic monitoring.">
+    <meta property="og:url" content="https://justyn.space/articles/governance-as-code.html">
+    <meta property="og:image" content="https://justyn.space/assets/images/governance-as-code-hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Governance-as-Code: Building the Agentic Command Center">
+    <meta name="twitter:description" content="Tracking agent drift, security, and access control in real-time programmatic monitoring.">
+    <meta name="twitter:image" content="https://justyn.space/assets/images/governance-as-code-hero.webp">
 
     <!-- Core Styling -->
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -15,179 +26,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
 
-    <style>
-        .article-body {
-            max-width: 800px;
-            margin: 60px auto;
-            padding: 0 24px;
-        }
-
-        .article-body h2 {
-            font-family: var(--font-display);
-            font-size: 1.8rem;
-            margin: 40px 0 16px;
-            color: var(--neon-cyan);
-        }
-
-        .article-body h3 {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            margin: 24px 0 12px;
-            color: var(--text-main);
-        }
-
-        .article-body p {
-            margin-bottom: 24px;
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            line-height: 1.8;
-        }
-
-        .article-body ul, .article-body ol {
-            margin-bottom: 32px;
-            padding-left: 24px;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            line-height: 1.8;
-        }
-
-        .article-body li {
-            margin-bottom: 8px;
-        }
-
-        .figure-block {
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.02);
-            text-align: center;
-        }
-
-        .figure-block img {
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        .figure-block caption {
-            display: block;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: var(--neon-purple);
-        }
-
-        .cta-box {
-            margin: 60px 0;
-            padding: 32px;
-            border-left: 4px solid var(--neon-purple);
-            background: rgba(168, 85, 247, 0.05);
-            border-radius: 0 16px 16px 0;
-        }
-
-        .cta-box h4 {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            color: var(--neon-purple);
-            margin-bottom: 12px;
-        }
-
-        /* Code block custom container styling */
-        pre {
-            margin: 32px 0;
-            padding: 20px;
-            border-radius: 12px;
-            overflow-x: auto;
-            background: #0d0c15 !important;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        code {
-            font-family: 'Fira Code', 'Courier New', Courier, monospace;
-            font-size: 0.95rem;
-        }
-
-        .article-body > p > code, .article-body li > code {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            color: var(--neon-cyan);
-        }
-
-        /* Takeaway card layout */
-        .takeaway-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-left: 4px solid var(--neon-cyan);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-        }
-
-        .premium-badge {
-            display: inline-block;
-            background: rgba(34, 211, 238, 0.15);
-            color: var(--neon-cyan);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            font-family: var(--font-display);
-            text-transform: uppercase;
-            margin-bottom: 16px;
-        }
-
-        .takeaway-card ul {
-            margin-bottom: 0;
-            padding-left: 20px;
-        }
-
-        .takeaway-card li {
-            color: var(--text-main);
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .takeaway-card li strong {
-            color: var(--neon-cyan);
-        }
-
-        /* Blockquote Styling */
-        blockquote {
-            border-left: 4px solid var(--neon-purple);
-            padding-left: 20px;
-            margin: 32px 0;
-            font-style: italic;
-            color: var(--text-main);
-            font-size: 1.1rem;
-        }
-
-        /* Mermaid diagram wrapper */
-        .mermaid {
-            background: rgba(255, 255, 255, 0.01);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-            text-align: center;
-        }
-
-        /* Math formula formatting */
-        .math-block {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            padding: 16px;
-            margin: 32px 0;
-            text-align: center;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.1rem;
-            color: var(--neon-cyan);
-            overflow-x: auto;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/article.css">
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 </head>
 
@@ -231,7 +70,7 @@
 </div>
 <p>There is a fundamental friction at the heart of enterprise AI adoption. The engineering team wants to deploy autonomous agents that run at the speed of compute. The security and compliance teams want to review every change manually because a rogue agent with production database access is an existential threat.</p>
 <p>The result is a stalemate. Engineering builds incredible prototypes, and security traps them in pilot purgatory.</p>
-<p>As I previously argued in <a href="governance-human-in-the-loop-fallacy">Governance: The "Human in the Loop" Fallacy</a>, throwing more human reviewers at the problem does not scale. Humans get tired. Humans miss context. And humans certainly cannot read a million tokens of agent reasoning logs in real time to ensure an autonomous system did not hallucinate a destructive command.</p>
+<p>As I previously argued in <a href="governance-human-in-the-loop-fallacy.html">Governance: The "Human in the Loop" Fallacy</a>, throwing more human reviewers at the problem does not scale. Humans get tired. Humans miss context. And humans certainly cannot read a million tokens of agent reasoning logs in real time to ensure an autonomous system did not hallucinate a destructive command.</p>
 <p>The only way to safely deploy agents at scale is to completely re-architect how we handle compliance. We have to stop treating governance as a PDF document and a quarterly audit. We have to start treating governance as code.</p>
 <h3>What is Governance-as-Code?</h3>
 <p>Governance-as-Code means that all your security policies, data access constraints, and behavioral guardrails are defined in declarative configuration files (like Terraform or YAML) and enforced programmatically by your infrastructure.</p>
@@ -273,7 +112,7 @@
 <h3>Layer 2: Blast Radius (The What)</h3>
 <p>Even with strong identity, an agent with too much power is dangerous. You must constrain the "blast radius" of what the agent can actually do if it goes rogue or hallucinates.</p>
 <p>This is where you implement strict execution sandboxing. You never let an agent execute raw code or SQL queries directly against a production database. You route everything through highly constrained, predefined tools.</p>
-<p>Furthermore, you implement the concept I detailed in <a href="building-an-autonomy-dial">Building an Autonomy Dial</a>. You programmatically enforce budget limits via your API gateway. You define a policy that states: "The Financial Auditing Agent is allowed to spend up to $50 per day on frontier model inference costs. If it hits $50.01, the API gateway automatically cuts off its access."</p>
+<p>Furthermore, you implement the concept I detailed in <em>Building an Autonomy Dial</em>. You programmatically enforce budget limits via your API gateway. You define a policy that states: "The Financial Auditing Agent is allowed to spend up to $50 per day on frontier model inference costs. If it hits $50.01, the API gateway automatically cuts off its access."</p>
 <p>This prevents the nightmare scenario of an agent getting caught in an infinite reasoning loop over the weekend and racking up a massive cloud bill. The governance code acts as the circuit breaker.</p>
 <p>You can also restrict network egress. If your agent's job is to read internal documentation and answer employee questions, it should not have the ability to make external network requests to the public internet. You enforce this not by telling the agent "do not browse the web," but by applying a strict network policy at the cluster level that drops all outbound traffic not destined for approved internal services.</p>
 <h3>Layer 3: Behavioral Drift (The Why)</h3>
@@ -295,7 +134,7 @@
 <p>This is how you break the stalemate. You do not ask security to trust the AI. You ask them to trust the code. You give them cryptographic proof that the agent is constrained, monitored, and evaluated continuously. Once that proof is programmatic, the pilot purgatory ends, and the autonomous enterprise begins.</p>
 
         <div style="margin-top: 60px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-            <a href="../index.html"><button class="btn-glow">Back to Library</button></a>
+            <a href="../index.html" class="btn-glow">Back to Library</a>
         </div>
     </main>
 
@@ -304,7 +143,6 @@
     </footer>
 
     <!-- Navigation Script -->
-    <script src="../assets/js/main.js"></script>
     <script>mermaid.initialize({ startOnLoad: true, theme: "dark" });</script>
 </body>
 
