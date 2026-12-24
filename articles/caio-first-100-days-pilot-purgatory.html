@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The CAIO's First 100 Days: Beyond Pilot Purgatory - Justyn Green</title>
     <meta name="description" content="Moving from setting up the office to surviving the execution phase without failing ROI checks. A guide for the new Chief AI Officer.">
+    <link rel="canonical" href="https://justyn.space/articles/caio-first-100-days-pilot-purgatory.html">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The CAIO&#x27;s First 100 Days: Beyond Pilot Purgatory">
+    <meta property="og:description" content="Moving from setting up the office to surviving the execution phase without failing ROI checks. A guide for the new Chief AI Officer.">
+    <meta property="og:url" content="https://justyn.space/articles/caio-first-100-days-pilot-purgatory.html">
+    <meta property="og:image" content="https://justyn.space/assets/images/caio_first_100_days_pop_art.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The CAIO&#x27;s First 100 Days: Beyond Pilot Purgatory">
+    <meta name="twitter:description" content="Moving from setting up the office to surviving the execution phase without failing ROI checks. A guide for the new Chief AI Officer.">
+    <meta name="twitter:image" content="https://justyn.space/assets/images/caio_first_100_days_pop_art.webp">
 
     <!-- Core Styling -->
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -15,179 +26,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
 
-    <style>
-        .article-body {
-            max-width: 800px;
-            margin: 60px auto;
-            padding: 0 24px;
-        }
-
-        .article-body h2 {
-            font-family: var(--font-display);
-            font-size: 1.8rem;
-            margin: 40px 0 16px;
-            color: var(--neon-cyan);
-        }
-
-        .article-body h3 {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            margin: 24px 0 12px;
-            color: var(--text-main);
-        }
-
-        .article-body p {
-            margin-bottom: 24px;
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            line-height: 1.8;
-        }
-
-        .article-body ul, .article-body ol {
-            margin-bottom: 32px;
-            padding-left: 24px;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            line-height: 1.8;
-        }
-
-        .article-body li {
-            margin-bottom: 8px;
-        }
-
-        .figure-block {
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.02);
-            text-align: center;
-        }
-
-        .figure-block img {
-            width: 100%;
-            max-height: 500px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        .figure-block caption {
-            display: block;
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: var(--neon-purple);
-        }
-
-        .cta-box {
-            margin: 60px 0;
-            padding: 32px;
-            border-left: 4px solid var(--neon-purple);
-            background: rgba(168, 85, 247, 0.05);
-            border-radius: 0 16px 16px 0;
-        }
-
-        .cta-box h4 {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            color: var(--neon-purple);
-            margin-bottom: 12px;
-        }
-
-        /* Code block custom container styling */
-        pre {
-            margin: 32px 0;
-            padding: 20px;
-            border-radius: 12px;
-            overflow-x: auto;
-            background: #0d0c15 !important;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        code {
-            font-family: 'Fira Code', 'Courier New', Courier, monospace;
-            font-size: 0.95rem;
-        }
-
-        .article-body > p > code, .article-body li > code {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            color: var(--neon-cyan);
-        }
-
-        /* Takeaway card layout */
-        .takeaway-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-left: 4px solid var(--neon-cyan);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-        }
-
-        .premium-badge {
-            display: inline-block;
-            background: rgba(34, 211, 238, 0.15);
-            color: var(--neon-cyan);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            font-family: var(--font-display);
-            text-transform: uppercase;
-            margin-bottom: 16px;
-        }
-
-        .takeaway-card ul {
-            margin-bottom: 0;
-            padding-left: 20px;
-        }
-
-        .takeaway-card li {
-            color: var(--text-main);
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .takeaway-card li strong {
-            color: var(--neon-cyan);
-        }
-
-        /* Blockquote Styling */
-        blockquote {
-            border-left: 4px solid var(--neon-purple);
-            padding-left: 20px;
-            margin: 32px 0;
-            font-style: italic;
-            color: var(--text-main);
-            font-size: 1.1rem;
-        }
-
-        /* Mermaid diagram wrapper */
-        .mermaid {
-            background: rgba(255, 255, 255, 0.01);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            padding: 24px;
-            margin: 40px 0;
-            text-align: center;
-        }
-
-        /* Math formula formatting */
-        .math-block {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            padding: 16px;
-            margin: 32px 0;
-            text-align: center;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.1rem;
-            color: var(--neon-cyan);
-            overflow-x: auto;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/article.css">
     
 </head>
 
@@ -234,7 +73,7 @@
 <p>If you look at the executive landscape today, it seems every company with a market capitalization over a billion dollars has recently hired or appointed a Chief AI Officer (CAIO). The title is shiny. The mandate is broad. The expectations are, frankly, terrifying.</p>
 <p>Most CAIOs are hired because the board of directors started asking the CEO what the company's AI strategy was. The CEO, not knowing the answer but recognizing the urgency, created a new box on the organizational chart.</p>
 <p>The new CAIO arrives with a mandate to "transform the business." But within a few weeks, the reality of enterprise inertia sets in. They find themselves in a peculiar position. They have the ear of the CEO, but they do not have a dedicated engineering team, a clear budget, or a defined set of metrics to prove their worth.</p>
-<p>This leads directly to the most common trap for new AI leaders: <strong>Pilot Purgatory</strong>. As I have noted before, the reasons <a href="why-ai-pilots-fail-80-percent-stat">why AI pilots fail</a> often come down to the transition from a clean notebook to a messy production environment.</p>
+<p>This leads directly to the most common trap for new AI leaders: <strong>Pilot Purgatory</strong>. As I have noted before, the reasons <a href="why-ai-pilots-fail-80-percent-stat.html">why AI pilots fail</a> often come down to the transition from a clean notebook to a messy production environment.</p>
 <h2>The "Pilot Purgatory" Trap</h2>
 <p>Pilot Purgatory is a state of perpetual experimentation without execution. It is the practice of running dozens of small, low-risk proof-of-concepts (PoCs) that show promising results in a controlled environment but never actually make it into production.</p>
 <p>In Pilot Purgatory, you are always "learning." You are always "evaluating." But you are never delivering real business value.</p>
@@ -296,7 +135,7 @@
 <p>Do not get stuck in Pilot Purgatory. Find your wedge project, build your secure gateway, move to automated review, and hire builders. The clock is ticking.</p>
 
         <div style="margin-top: 60px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-            <a href="../index.html"><button class="btn-glow">Back to Library</button></a>
+            <a href="../index.html" class="btn-glow">Back to Library</a>
         </div>
     </main>
 
@@ -305,7 +144,6 @@
     </footer>
 
     <!-- Navigation Script -->
-    <script src="../assets/js/main.js"></script>
     
 </body>
 

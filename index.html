@@ -5,7 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Justyn Green: Architecture Hub</title>
     <meta name="description" content="A repository of white papers, visual guides, and cloud architecture observations crafted by Justyn Green for easy consumer understanding.">
-    
+    <link rel="canonical" href="https://justyn.space/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Justyn Green: Architecture Hub">
+    <meta property="og:description" content="A repository of white papers, visual guides, and cloud architecture observations crafted by Justyn Green for easy consumer understanding.">
+    <meta property="og:url" content="https://justyn.space/">
+    <meta property="og:image" content="https://justyn.space/assets/images/cinema-thumb.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Justyn Green: Architecture Hub">
+    <meta name="twitter:description" content="A repository of white papers, visual guides, and cloud architecture observations crafted by Justyn Green.">
+    <meta name="twitter:image" content="https://justyn.space/assets/images/cinema-thumb.webp">
+
     <!-- Core Styling -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -22,10 +35,10 @@
             <ul class="nav-links">
                 <li><a href="#whitepapers">White Papers</a></li>
                 <li><a href="#visuals">Interactive Media</a></li>
-                <li><a href="https://github.com/GreenJustyn" target="_blank">GitHub</a></li>
+                <li><a href="https://github.com/GreenJustyn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
         </nav>
-        <a href="#whitepapers"><button class="btn-glow">Explore Wiki</button></a>
+        <a href="#whitepapers" class="btn-glow">Explore Wiki</a>
     </header>
 
     <!-- Hero Section -->
@@ -35,10 +48,10 @@
                 <h1>Cloud Tech, AI, and Strategic Observations.</h1>
                 <p>Accelerating enterprise and personal growth through architecture, automation, and strategy. One stop shop of
                     information on AI and Cloud!</p>
-                <a href="#whitepapers"><button class="btn-glow" style="padding: 16px 40px; font-size: 1.1rem;">Read Latest Guide</button></a>
+                <a href="#whitepapers" class="btn-glow" style="padding: 16px 40px; font-size: 1.1rem;">Read Latest Guide</a>
             </div>
             <div class="hero-image-container">
-                <img src="assets/images/cinema-thumb.png" width="528" height="1145" alt="Justyn Green">
+                <img src="assets/images/cinema-thumb.webp" width="339" height="736" alt="Justyn Green" fetchpriority="high">
             </div>
         </section>
 
@@ -50,7 +63,7 @@
             <!-- Search & Filters -->
             <div class="search-filter-container">
                 <div class="search-wrapper">
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search articles, blueprints, observations...">
+                    <input type="text" id="searchInput" class="search-input" aria-label="Search technical library articles" placeholder="Search articles, blueprints, observations...">
                 </div>
                 <div class="filter-chips" id="filterChips">
                     <button class="chip active" data-category="all">All Library</button>
@@ -62,22 +75,22 @@
             </div>
 
             <!-- Dynamic Article Grid -->
-            <div class="nft-grid" id="libraryGrid">
+            <div class="article-grid" id="libraryGrid">
                 <p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); font-family: var(--font-display);">Loading Technical Library...</p>
             </div>
         </section>
 
         <!-- Visual Explanations / Demonstrations -->
         <section id="visuals" class="media-section" style="background: rgba(255,255,255,0.01); border-top: 1px solid rgba(255,255,255,0.05);">
-            <h2 class="section-title">Visual Tutorials & Walkthroughs</h2>
+            <h2 class="section-title">Visual Tutorials &amp; Walkthroughs</h2>
             <p class="section-subtitle">Interactive demonstrations allowing for highly accessible multi-media consumption.</p>
             
             <div class="cinema-container">
                 <div class="video-player-wrapper">
-                    <iframe id="ytPlayer" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: none;" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe id="ytPlayer" title="YouTube video player" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: none;" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     <img id="mainVideoThumb" class="placeholder-thumb" src="https://img.youtube.com/vi/V8P_S9OLI_I/hqdefault.jpg"
-                        alt="Visual guide playing">
-                    <div class="play-overlay" id="playOverlay">
+                        alt="Open-Source AI Models video thumbnail" loading="lazy">
+                    <div class="play-overlay" id="playOverlay" role="button" tabindex="0" aria-label="Play selected video">
                         <div class="play-icon"></div>
                     </div>
                 </div>
@@ -85,37 +98,37 @@
                 <div class="media-queue">
                     <h3 style="margin-bottom: 12px; font-family: 'Space Grotesk', sans-serif;">Media Catalog</h3>
                     
-                    <div class="queue-item active" data-video-id="V8P_S9OLI_I">
-                        <img class="queue-thumb" src="https://img.youtube.com/vi/V8P_S9OLI_I/hqdefault.jpg" alt="Open-Source AI Models">
+                    <div class="queue-item active" data-video-id="V8P_S9OLI_I" role="button" tabindex="0">
+                        <img class="queue-thumb" src="https://img.youtube.com/vi/V8P_S9OLI_I/hqdefault.jpg" alt="Open-Source AI Models" loading="lazy">
                         <div class="queue-info">
                             <h4 id="mainVideoTitle">Open-Source AI Models</h4>
                             <span>Overview: Introduction to LLAMA 3, Mistral, etc.</span>
                         </div>
                     </div>
 
-                    <div class="queue-item" data-video-id="orZEBSXbmFU">
-                        <img class="queue-thumb" src="https://img.youtube.com/vi/orZEBSXbmFU/hqdefault.jpg" alt="CI/CD on Google Cloud">
+                    <div class="queue-item" data-video-id="orZEBSXbmFU" role="button" tabindex="0">
+                        <img class="queue-thumb" src="https://img.youtube.com/vi/orZEBSXbmFU/hqdefault.jpg" alt="CI/CD on Google Cloud" loading="lazy">
                         <div class="queue-info">
                             <h4>CI/CD on Google Cloud</h4>
-                            <span>Overview: Continuous Integration & Delivery</span>
+                            <span>Overview: Continuous Integration &amp; Delivery</span>
                         </div>
                     </div>
 
-                    <div class="queue-item" data-video-id="qXUWSBSfdXY">
+                    <div class="queue-item" data-video-id="qXUWSBSfdXY" role="button" tabindex="0">
                         <img class="queue-thumb" src="https://img.youtube.com/vi/qXUWSBSfdXY/hqdefault.jpg"
-                            alt="Scaling Systems for Gen AI">
+                            alt="Scaling Systems for Gen AI" loading="lazy">
                         <div class="queue-info">
                             <h4>Scaling Systems for Gen AI</h4>
                             <span>Overview: Generative AI and LLM scaling requirements</span>
                         </div>
                     </div>
 
-                    <div class="queue-item" data-video-id="KAcc_VC_Ijg">
+                    <div class="queue-item" data-video-id="KAcc_VC_Ijg" role="button" tabindex="0">
                         <img class="queue-thumb" src="https://img.youtube.com/vi/KAcc_VC_Ijg/hqdefault.jpg"
-                            alt="Anthos: Hybrid & Multi Cloud">
+                            alt="Anthos: Hybrid &amp; Multi Cloud" loading="lazy">
                         <div class="queue-info">
-                            <h4>Anthos: Hybrid & Multi Cloud</h4>
-                            <span>Overview: Multi-Cluster GKE Mesh & Config Mgmt</span>
+                            <h4>Anthos: Hybrid &amp; Multi Cloud</h4>
+                            <span>Overview: Multi-Cluster GKE Mesh &amp; Config Mgmt</span>
                         </div>
                     </div>
                 </div>
@@ -124,11 +137,11 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Justyn Green. Articles & Videos via GitHub, Google Gemini, & Cloudflare DNS.</p>
+        <p>&copy; 2026 Justyn Green. Articles &amp; Videos via GitHub, Google Gemini, &amp; Cloudflare DNS.</p>
     </footer>
 
     <!-- Navigation Script -->
-    <script src="assets/js/main.js?v=1.2.0"></script>
+    <script src="assets/js/main.js?v=1.3.0"></script>
 
 </body>
 </html>

@@ -1,0 +1,87 @@
+name: Site Integrity Check
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate articles.json, links, images, and HTML hygiene
+        run: |
+          python3 - <<'EOF'
+          import json, re, sys
+          from pathlib import Path
+
+          root = Path(".")
+          errors = []
+
+          # 1. Validate articles.json schema
+          articles = json.loads((root / "articles.json").read_text())
+          required_keys = {"title", "excerpt", "publishDate", "category", "tags", "url", "image", "readTime"}
+          for idx, art in enumerate(articles):
+              missing = required_keys - set(art.keys())
+              if missing:
+                  errors.append(f"articles.json[{idx}] missing keys: {missing}")
+              if not isinstance(art.get("tags"), list) or not all(isinstance(t, str) for t in art["tags"]):
+                  errors.append(f"articles.json[{idx}] tags must be a list of strings: {art.get('tags')!r}")
+              if not (root / art["url"]).exists():
+                  errors.append(f"articles.json[{idx}] broken url: {art['url']}")
+              if not (root / art["image"]).exists():
+                  errors.append(f"articles.json[{idx}] missing image: {art['image']}")
+
+          # 2. Check no orphan HTML articles
+          html_files = sorted(str(p) for p in (root / "articles").glob("*.html"))
+          json_urls = {a["url"] for a in articles}
+          for orphan in sorted(set(html_files) - json_urls):
+              errors.append(f"Orphan article not listed in articles.json: {orphan}")
+
+          # 3. Validate all HTML files
+          all_html = [root / "index.html", root / "404.html"] + [root / p for p in html_files]
+          for p in all_html:
+              txt = p.read_text(encoding="utf-8")
+              if re.search(r'<a\b[^>]*>\s*<button\b', txt):
+                  errors.append(f"{p}: invalid <button> nested inside <a>")
+              if "<caption>" in txt and "<table" not in txt:
+                  errors.append(f"{p}: <caption> used outside <table>")
+              for m in re.findall(r'<a\s[^>]*target="_blank"[^>]*>', txt):
+                  if "noopener" not in m:
+                      errors.append(f"{p}: target=\"_blank\" missing rel=\"noopener\"")
+              # Check relative hrefs and image srcs
+              for attr in ("href", "src"):
+                  for val in re.findall(rf'{attr}="([^"#?]+)"', txt):
+                      if val.startswith(("http://", "https://", "mailto:", "data:")):
+                          continue
+                      target = (root / val.lstrip("/")) if val.startswith("/") else (p.parent / val)
+                      if not target.resolve().exists():
+                          errors.append(f"{p}: broken {attr}=\"{val}\"")
+
+          # 4. Check unused images in assets/images/
+          referenced = set()
+          for a in articles:
+              referenced.add(a["image"])
+          for p in all_html:
+              for m in re.findall(r'assets/images/[^\s"\')]+', p.read_text(encoding="utf-8")):
+                  referenced.add(m)
+          for img in sorted(str(p) for p in (root / "assets/images").glob("*")):
+              if img not in referenced:
+                  errors.append(f"Unused image in assets/images/: {img}")
+
+          if errors:
+              print("Validation failed with the following errors:")
+              for e in errors:
+                  print(f"  - {e}")
+              sys.exit(1)
+          print(f"All checks passed! ({len(articles)} articles, {len(all_html)} HTML files verified)")
+          EOF

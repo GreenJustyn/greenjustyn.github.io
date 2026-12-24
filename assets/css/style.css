@@ -97,6 +97,8 @@ body {
 }
 
 .btn-glow {
+    display: inline-block;
+    text-decoration: none;
     background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
     color: white;
     border: none;
@@ -107,6 +109,14 @@ body {
     cursor: pointer;
     transition: transform 0.3s, box-shadow 0.3s;
     box-shadow: var(--neon-glow);
+}
+
+.btn-glow:focus-visible,
+.chip:focus-visible,
+.play-overlay:focus-visible,
+.queue-item:focus-visible {
+    outline: 2px solid var(--neon-cyan);
+    outline-offset: 3px;
 }
 
 .btn-glow:hover {
@@ -346,15 +356,15 @@ body {
     box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
 }
 
-/* NFT / Interactive Content Grid */
-.nft-grid {
+/* Interactive Content Grid */
+.article-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 32px;
     margin-top: 40px;
 }
 
-.nft-card {
+.article-card {
     background: var(--bg-surface);
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 16px;
@@ -362,12 +372,12 @@ body {
     transition: transform 0.3s, border-color 0.3s;
 }
 
-.nft-card:hover {
+.article-card:hover {
     transform: translateY(-5px);
     border-color: var(--neon-purple);
 }
 
-.nft-image {
+.article-image {
     width: 100%;
     height: 280px;
     border-radius: 12px;
@@ -375,17 +385,11 @@ body {
     margin-bottom: 16px;
 }
 
-.nft-meta {
+.article-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: 12px;
-}
-
-.nft-price {
-    font-family: var(--font-display);
-    color: var(--neon-cyan);
-    font-weight: 700;
 }
 
 .badge {
